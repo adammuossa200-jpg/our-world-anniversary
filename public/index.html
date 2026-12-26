@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffe6ef">
+<title>Welcome to our worldd ♡</title>
+<style>
+:root{--pink:#f7a9c4;--deep:#c94f7c;--pale:#fff3f7;--ink:#61384a;--cream:#fffafd}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(145deg,#fff4f8,#ffe1ec);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button,input{font:inherit} .wrap{max-width:850px;margin:auto;padding:22px 16px 70px}
+header{text-align:center;padding:22px 10px 12px} .tiny{letter-spacing:3px;text-transform:uppercase;color:#b66b87;font:11px Arial,sans-serif}
+h1{font-size:clamp(2.3rem,8vw,4.4rem);margin:12px 0;color:#b94c76;font-weight:normal}
+h2{font-size:clamp(1.8rem,6vw,2.5rem);font-weight:normal;text-align:center;color:#b94c76;margin:4px 0 22px}
+.sub{text-align:center;line-height:1.7;color:#9c6078}
+.panel{background:rgba(255,255,255,.78);border:1px solid #f6c5d6;border-radius:25px;padding:24px;box-shadow:0 12px 35px #d98ca51c;margin:18px 0}
+.page{display:none;animation:fade .35s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{border:0;background:#d96f98;color:white;padding:13px 22px;border-radius:999px;cursor:pointer;box-shadow:0 5px 14px #d96f9830}
+.btn.secondary{background:#fff;color:#bd5b80;border:1px solid #f1bfd0;box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}.center{text-align:center}
+.envelope{font-size:45px;display:block;margin:12px auto;cursor:pointer;background:none;border:0}
+.hint{display:none;background:#fff0f5;border-radius:16px;padding:12px;margin:12px auto;max-width:300px}
+input[type=text]{width:min(100%,330px);padding:13px 15px;border:1px solid #edb5ca;border-radius:14px;background:#fff;outline:none;color:var(--ink);text-align:center}
+.msg{min-height:25px;color:#b94c76;margin:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.photo{background:#fff;border:1px solid #f4c7d7;border-radius:20px;padding:10px;overflow:hidden}
+.photo img{width:100%;height:230px;object-fit:cover;border-radius:14px;display:block}
+.photo p{text-align:center;margin:12px 4px 5px;line-height:1.5}
+.memory{background:#fff7fa;border:1px solid #f3cada;border-radius:18px;padding:18px;margin:13px 0}
+.memory h3{margin:0 0 9px;color:#bd5b80;font-size:1.2rem;font-weight:normal}.memory p{line-height:1.75;margin:0;white-space:pre-wrap}
+.heart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.heart{border:1px solid #f4c2d4;background:#fff4f8;border-radius:20px;padding:20px 12px;min-height:100px;color:#bd5b80;cursor:pointer;font-size:1.5rem}
+.heart span{display:block;font-size:14px;margin-top:7px}
+.reason{display:none;margin-top:14px;padding:16px;background:#fff;border-radius:16px;text-align:center;line-height:1.5}
+audio{width:100%;margin:16px 0}
+.quizq{padding:17px;background:#fff7fa;border-radius:17px;margin:14px 0;border:1px solid #f4cada}
+.quizq h3{font-size:1.05rem;font-weight:normal;margin:0 0 12px}
+.choice{display:block;padding:9px 12px;margin:7px 0;background:white;border:1px solid #f0c3d2;border-radius:12px;cursor:pointer}
+.choice input{accent-color:#cf668d;margin-right:8px}
+.result{font-size:1.2rem;text-align:center;color:#b94c76;min-height:30px}
+.checklist{list-style:none;padding:0}.checklist li{margin:12px 0;background:#fff7fa;border:1px solid #f3cada;border-radius:14px;padding:13px}
+.checklist input{accent-color:#d96f98;margin-right:10px;transform:scale(1.15)}
+.small-title{font-size:1.1rem;color:#bd5b80;margin:0 0 10px}
+.life-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.life{background:#fff7fa;border:1px solid #f3cada;border-radius:17px;padding:17px;line-height:1.7}
+.life h3{font-weight:normal;color:#bd5b80;margin:0 0 8px}
+.letter{line-height:1.9;white-space:pre-wrap;font-size:1.04rem}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.nav button{min-width:110px}.progress{text-align:center;color:#b77790;font:12px Arial,sans-serif;margin-top:10px}
+footer{text-align:center;color:#bd7893;padding:25px 0 0}
+@media(max-width:500px){.panel{padding:17px}.photo img{height:210px}.heart-grid{gap:9px}.heart{padding:15px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="tiny">a little something for you ♡</div><h1>Welcome to our worldd</h1><div class="sub">made with lots of love ♡</div></header>
+
+<section class="page active" id="p0">
+<div class="panel center">
+<h2>Happy Anniversary ♡</h2>
+<p class="sub">I made something special for you. Enter the secret code to come in.</p>
+<button class="envelope" id="hintBtn" aria-label="Open hint">💌</button>
+<div class="hint" id="hint">Our first hangout ♡</div>
+<input id="code" type="text" placeholder="Enter the secret code" autocomplete="off">
+<p class="msg" id="codeMsg"></p>
+<button class="btn" id="unlock">Unlock our world ♡</button>
+</div>
+</section>
+
+<section class="page" id="p1"><div class="panel"><h2>Our Pictures ♡</h2><div class="grid" id="photos"></div></div></section>
+<section class="page" id="p2"><div class="panel"><h2>Our Favourite Moments ♡</h2><div id="memories"></div></div></section>
+<section class="page" id="p3"><div class="panel"><h2>Our Little Quiz ♡</h2><p class="sub">Let's see how well you know me 😂</p><div id="quiz"></div><button class="btn" id="submitQuiz">See my score ♡</button><p class="result" id="quizResult"></p></div></section>
+<section class="page" id="p4"><div class="panel"><h2>Reasons I Love You ♡</h2><p class="sub">Tap each heart to open it.</p><div class="heart-grid" id="hearts"></div></div></section>
+<section class="page" id="p5"><div class="panel center"><h2>Our Song ♡</h2><p class="sub">Nefsy Ahebek · Cairokee</p><div style="font-size:48px">🎧</div><p>Our song</p><audio controls preload="metadata"><source src="assets/our-song.mp3" type="audio/mpeg">Your browser does not support audio.</audio><p class="sub">A song that will always remind me of us ♡</p></div></section>
+<section class="page" id="p6"><div class="panel"><h2>Our Future Bucket List ♡</h2><p class="sub">Things we want to do together.</p><ul class="checklist" id="bucket"></ul></div></section>
+<section class="page" id="p7"><div class="panel"><h2>Our Life When We Grow Up ♡</h2><div class="life-grid">
+<div class="life"><h3>Our family 🏡</h3>Privatee awyy<br>For kids<br>Two rooms two people<br>One room wa7ed lewa7do<br>International school<br>All of them play sports<br>They all take lessons<br>Two times shopping a year<br>Vacation alot</div>
+<div class="life"><h3>For Leila 🎀</h3>No snoring 😂<br>Big bed<br>Going out alott<br>No food in the house that Leila doesn’t like cus shes my love</div>
+<div class="life"><h3>The plan 💍</h3>When we grow up i talk to her parents and tell them that i propose without her knowing but her parents know because she think its cute awy</div>
+<div class="life"><h3>A little reminder ♡</h3>and if u remember ur the one who told me all of this</div>
+</div></div></section>
+<section class="page" id="p8"><div class="panel"><h2>Happy Anniversary, My Love 💌</h2><div class="letter" id="finalLetter"></div></div></section>
+
+<div class="nav"><button class="btn secondary" id="prev">← Back</button><button class="btn" id="next">Next ♡</button></div>
+<div class="progress" id="progress">Page 1 of 9</div>
+<footer>made for Leila ♡</footer>
+</div>
+<script>
+const pages=[...document.querySelectorAll('.page')]; let current=0;
+function showPage(n){current=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,i)=>p.classList.toggle('active',i===current));document.getElementById('prev').disabled=current===0;document.getElementById('next').textContent=current===pages.length-1?'Back to the beginning ♡':'Next ♡';document.getElementById('progress').textContent=`Page ${current+1} of ${pages.length}`;window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('prev').onclick=()=>showPage(current-1);document.getElementById('next').onclick=()=>showPage(current===pages.length-1?0:current+1);
+document.getElementById('hintBtn').onclick=()=>{const h=document.getElementById('hint');h.style.display=h.style.display==='block'?'none':'block'};
+document.getElementById('unlock').onclick=()=>{const v=document.getElementById('code').value.trim();if(v==='12/2/2025'){document.getElementById('codeMsg').textContent='You got it! Welcome to our worldd ♡';showPage(1)}else{document.getElementById('codeMsg').textContent='Oops! Try again 💗'}};
+document.getElementById('code').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('unlock').click()});
+const captions=['First hangout together','When we rode the buggy together','Beach with my family','Your birthday','First day of class together','MUN together','When I first started liking you','Marassi together','We look so cute','My favourite hangout'];
+document.getElementById('photos').innerHTML=captions.map((c,i)=>`<div class="photo"><img src="assets/photo-${i+1}.jpg" alt="${c}"><p>${c}</p></div>`).join('');
+const memories=[
+['First hangout',`I remember our first hangout i was so excited to go out with you and when we went out u looked so pretty and i remember when i fought for u and almost got beaten up😂 and u took my jacket because u were feeling cold and it was amazing i kept asking to hold ur hand w le3ebna ai so i could hold ur hand and in the end we dapped and i kept holding ur hand and it was just amazing`],
+['Rode the buggy together',`I remember when we rode it together and it was so amazing and u were holding onto me and i kept telling u hold tighter because u were scared and u kissed me on the cheek w el buggy 3etel beena😂 w tele3na 3al teseen and it was soso funn and we kept singing together`],
+['Our first time talking alot',`I remember when he had rehearsals and we were waiting and u were sitting alone i came nd told u why r u sitting alone nd we kept talking w 7aketeely 3la adam w i acted like i didnt know w i knew😂 w kot merakez awy maaky and u jst looked so pretty and then u gave me ur waffle and when u finished ur rehearsal u called me and i gave it to u and when i went home we texted and it was so nice w it led to us dating for that long❤️`],
+['When I came to Sahel for you',`I remember i was so excited and when i saw u it was so worth it and u looked so pretty and i brought u gifts while i was coming and i was jst so happy for that and i didnt even have a qr or anything when i booked but elh everything worked out and it was so nice w it will be smth that ill never forget`],
+['Beach with my family',`I remember this day was amazing we had sm fun and i came nd picked u up and we rode the jetski tg and it was so fun u genuinely looked so happy i remember w we2e3na mn el jetski😂 w isa kol sana na3melha`]
+];
+document.getElementById('memories').innerHTML=memories.map(([t,p])=>`<div class="memory"><h3>${t}</h3><p>${p}</p></div>`).join('');
+const questions=[
+{q:"What's my full name?",a:["Moussa Mohamed Adel Abbas Hamed","Moussa Mohamed Abbas Adel Hamed","Moussa Mohamed Adel Hamed Abbas"],correct:0},
+{q:"What was I wearing on our 2nd date?",a:["Black Nike sweater","Green jacket","Black polo sweater","White Nike sweater"],correct:0},
+{q:"What food do I hate the most?",a:["Kosa","Potatoes","Spinach"],correct:[0,1]},
+{q:"Which person do I hate the most?",type:"text",answer:"malek"},
+{q:"Who were we with when we first kissed?",a:["Shahd","Fero","Jana","Amena"],correct:0}
+];
+document.getElementById('quiz').innerHTML=questions.map((q,i)=>`<div class="quizq"><h3>${i+1}. ${q.q}</h3>${q.type==='text'?`<input type="text" id="q${i}" placeholder="Type your answer">`:`${q.a.map((a,j)=>`<label class="choice"><input type="radio" name="q${i}" value="${j}">${a}</label>`).join('')}`}</div>`).join('');
+document.getElementById('submitQuiz').onclick=()=>{let score=0;questions.forEach((q,i)=>{if(q.type==='text'){if(document.getElementById('q'+i).value.trim().toLowerCase()===q.answer)score++}else{const selected=document.querySelector(`input[name="q${i}"]:checked`);if(selected&&(Array.isArray(q.correct)?q.correct.includes(+selected.value):+selected.value===q.correct))score++}});document.getElementById('quizResult').textContent=`You got ${score} out of 5! ${score===5?'You know me so well! 💗':'Good try! 😂❤️'}`};
+const reasons=['You have an amazing personality','Ur pretty','Ur funny','U make my day way better','U care abt me','Ur so kind','U make me feel safe'];
+document.getElementById('hearts').innerHTML=reasons.map((r,i)=>`<button class="heart" type="button" aria-label="Open reason ${i+1}" onclick="document.getElementById('reason${i}').style.display=document.getElementById('reason${i}').style.display==='block'?'none':'block'">♡<span>Tap to open</span></button><div class="reason" id="reason${i}">${r}</div>`).join('');
+const bucket=['Travel the world tg','Build a family','Have amazing kids','Live forever'];
+document.getElementById('bucket').innerHTML=bucket.map(x=>`<li><label><input type="checkbox"> ${x}</label></li>`).join('');
+document.getElementById('finalLetter').textContent=`Happy anniversary my love.I think this was genuinely the most amazing year that ive ever had in my life we passed through alot of things tg and we still continued tg we never let anything tear us apart no matter what and i hope we stay tg forever because i love u sm i dont think ive ever loved sm1 this much and i never will.Ur my true love this is our first year tg and many more to come leila wallahy u make me so happy im always the happiest when im w u w msh aayzek tez3aly mny khales for anth that i ever did u oxmb i love u sm and i will never love sm1 like this baby bhbk awy awy`;
+document.getElementById('prev').disabled=true;
+</script>
+</body></html>
